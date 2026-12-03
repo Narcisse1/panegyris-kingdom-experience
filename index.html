@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panegyris Delegate Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, reverent, ceremonial — an engraved invitation, not a web form.
+   IDEA: a royal court's delegate card; the confirmation is a gilt-edged admission ticket.
+   PICTURE: the ministry seal in a gilt ring, crowned by the event title, on a deep royal field.
+   COLOUR and TYPE: royal aubergine + champagne gold + ivory; Cormorant Garamond display, Jost text.
+   LAYOUT: one calm centred column, four numbered-by-word sections, ticket replaces form on submit. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f7f2e8,#120a18);--panel:light-dark(#fffdf8,#1b1023);--ink:light-dark(#2a1733,#efe6d6);
+ --mute:light-dark(#6e5d72,#b3a3b5);--gold:light-dark(#9a7530,#d4b46a);--gold2:light-dark(#c39a48,#f0d89a);
+ --line:light-dark(#e3d6bf,#3a2742);--field:light-dark(#fff,#160d1d);--royal:#2a0f38;--err:light-dark(#a3261f,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#3d1652 0%,#1d0a29 55%,#0d0612 100%);color:#efe6d6;text-align:center;padding:clamp(40px,7vw,88px) max(5vw,16px) clamp(56px,8vw,104px);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;left:50%;translate:-50% 0;border:1px solid rgba(212,180,106,.18);border-radius:50%;pointer-events:none}
+.hero::before{width:720px;height:720px;top:-260px}.hero::after{width:1100px;height:1100px;top:-460px}
+.seal{width:132px;height:132px;margin:0 auto 26px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#8a6a2c,#f3dc9c,#b48a3e,#f7e7b5,#8a6a2c);box-shadow:0 18px 50px rgba(0,0,0,.55);position:relative;z-index:1}
+.seal img{width:100%;height:100%;border-radius:50%;display:block;background:#fff}
+.org{font-size:13px;letter-spacing:.04em;color:#cbb7cf;margin:0 0 10px;position:relative}
+h1{font:600 clamp(40px,7vw,68px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0;position:relative;
+ background:linear-gradient(180deg,#fbeec4 0%,#e2c172 45%,#a87e32 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.sub{font:italic 500 clamp(20px,3vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;color:#e8dcc8;margin:10px 0 0;position:relative}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:28px auto 0;max-width:760px;font-size:15px;color:#d9cbdc;position:relative}
+.meta b{color:#f0d89a;font-weight:500}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;color:#d4b46a;position:relative}
+.rule::before,.rule::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,#d4b46a)}.rule::after{rotate:180deg}
+main{max-width:760px;margin:-48px auto 0;padding:0 max(4vw,16px) 64px;position:relative}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 30px 80px -40px rgba(30,8,40,.55);padding:clamp(24px,5vw,52px)}
+.intro{text-align:center;color:var(--mute);margin:0 auto 8px;max-width:520px}
+fieldset{border:0;margin:0;padding:34px 0 6px;border-top:1px solid var(--line)}
+fieldset:first-of-type{border-top:0;padding-top:18px}
+legend{display:contents}
+.sec{display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
+.sec span{font:italic 500 18px "Cormorant Garamond",serif;color:var(--gold)}
+.sec h2{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:500;margin:0 0 7px}
+.req{color:var(--gold)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;height:50px;padding:0 14px;font:16px Jost,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:3px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.phone{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--field);transition:.2s}
+.chip input:checked+span{background:var(--royal);border-color:var(--royal);color:#f0d89a}
+:root[data-theme=dark] .chip input:checked+span{background:#d4b46a;color:#1b1023;border-color:#d4b46a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip input:checked+span{background:#d4b46a;color:#1b1023;border-color:#d4b46a}}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.check{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute);cursor:pointer;min-height:32px}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.sessions{display:grid;gap:12px}
+.sess{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:3px;cursor:pointer;background:var(--field);transition:.2s}
+.sess:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--field))}
+.sess input{width:20px;height:20px;margin-top:5px;accent-color:var(--gold)}
+.sess h3{font:600 22px/1.15 "Cormorant Garamond",serif;margin:0}
+.sess p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.when{text-align:right;font-size:14px;white-space:nowrap;color:var(--gold);font-weight:500;line-height:1.45}
+.when small{display:block;color:var(--mute);font-weight:400}
+.err{color:var(--err);font-size:13px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:var(--err)}
+.submit{margin-top:34px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 34px;border:0;border-radius:2px;font:500 16px Jost,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;
+ background:linear-gradient(180deg,#e9cf88,#b88d3e);color:#22102b;box-shadow:0 10px 30px -12px rgba(168,126,50,.8);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold);box-shadow:none}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+/* ticket */
+#done{display:none;padding-top:80px}
+.ticket{max-width:560px;margin:0 auto;background:linear-gradient(160deg,#2a0f38,#16081e);color:#efe6d6;border-radius:6px;padding:6px;box-shadow:0 30px 70px -30px rgba(20,4,28,.8)}
+.tin{border:1px solid rgba(212,180,106,.55);border-radius:3px;padding:32px clamp(20px,5vw,40px);text-align:center;position:relative}
+.tin .ref{font:600 15px Jost;letter-spacing:.12em;color:#f0d89a}
+.tin h2{font:600 clamp(30px,5vw,40px)/1.05 "Cormorant Garamond",serif;margin:8px 0 4px;color:#f6e7bd}
+.tin .who{font:italic 500 22px "Cormorant Garamond",serif;color:#e8dcc8;margin:0}
+.perf{border-top:1px dashed rgba(212,180,106,.5);margin:24px -40px;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-19px}.perf::after{right:-19px}
+.tlist{list-style:none;padding:0;margin:0;text-align:left;display:grid;gap:10px}
+.tlist li{display:flex;justify-content:space-between;gap:14px;font-size:15px;border-bottom:1px solid rgba(212,180,106,.18);padding-bottom:8px}
+.tlist li span:last-child{color:#f0d89a;text-align:right;white-space:nowrap}
+.send{text-align:center;margin-top:30px}
+.send h3{font:600 26px "Cormorant Garamond",serif;margin:0 0 6px}
+.send p{color:var(--mute);margin:0 auto 18px;max-width:480px}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.saved{display:none;color:var(--gold);font-size:14px;margin-top:14px}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:8px 16px 48px;line-height:1.7}
+footer b{color:var(--ink);font-weight:500}
+/* admin */
+#admin{display:none;max-width:1000px;margin:40px auto;padding:0 16px}
+#admin table{width:100%;border-collapse:collapse;font-size:14px}
+#admin th,#admin td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#admin th{font-weight:600;color:var(--gold)}
+.scroll{overflow-x:auto}
+/* curves, light and motion */
+.hero{padding-bottom:clamp(110px,14vw,170px)}
+.curve{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,120px);display:block;z-index:1}
+.curve .fill{fill:var(--bg)}
+.curve .edge{fill:none;stroke:url(#gl);stroke-width:1.4}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f3dc9c;box-shadow:0 0 8px 2px rgba(243,220,156,.55);opacity:0}
+.halo{position:absolute;left:50%;top:40px;width:340px;height:340px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(240,216,154,.22),transparent 65%);pointer-events:none}
+.rings{position:absolute;left:50%;top:-330px;translate:-50% 0;width:860px;height:860px;pointer-events:none;opacity:.5}
+.hero>*:not(.dust):not(.rings):not(.halo):not(.curve){position:relative;z-index:2}
+h1{background-size:100% 220%}
+.bar{position:sticky;top:0;z-index:20;height:3px;background:transparent}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a87e32,#f3dc9c,#c9a75a);transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 10px rgba(240,216,154,.6)}
+.card{border-radius:22px 22px 6px 6px;overflow:hidden;position:relative}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,transparent,#c9a75a,transparent)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{border-radius:12px}
+.sess{border-radius:16px}
+.ticket{border-radius:20px}.tin{border-radius:15px}
+.btn{border-radius:999px;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);translate:-120% 0}
+.btn:hover::after{translate:120% 0;transition:translate .9s ease}
+.btn.ghost::after{display:none}
+.chip span{transition:background .25s,color .25s,transform .25s}
+.chip input:checked+span{transform:translateY(-1px)}
+.sess{transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.sess:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(42,15,56,.6)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .card,.ticket{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes rise{from{opacity:0;transform:translateY(24px)}}
+ h1{animation:sheen 7s ease-in-out infinite alternate}
+ @keyframes sheen{from{background-position:0 0}to{background-position:0 100%}}
+ .seal{animation:glow 4.5s ease-in-out infinite}
+ @keyframes glow{50%{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 46px 6px rgba(240,216,154,.35)}}
+ .rings{animation:spin 90s linear infinite}
+ @keyframes spin{to{rotate:360deg}}
+ .dust i{animation:rise2 var(--d,14s) linear var(--w,0s) infinite}
+ @keyframes rise2{0%{opacity:0;transform:translateY(0)}12%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(var(--x,20px),-620px)}}
+ .hero .org,.hero h1,.hero .sub,.hero .meta,.hero .rule{animation:fade 1.1s cubic-bezier(.2,.7,.2,1) both}
+ .hero h1{animation:fade 1.1s .15s both,sheen 7s 1.2s ease-in-out infinite alternate}
+ .hero .sub{animation-delay:.3s}.hero .meta{animation-delay:.45s}.hero .rule{animation-delay:.6s}
+ @keyframes fade{from{opacity:0;transform:translateY(14px)}}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media(max-width:600px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .sess{grid-template-columns:24px minmax(0,1fr);padding:16px}.when{grid-column:2;text-align:left}
+ .meta{flex-direction:column;gap:4px;font-size:14px}
+ .seal{width:104px;height:104px;margin-bottom:20px}
+ .hero{padding-top:36px}
+ main{margin-top:-36px;padding-inline:12px}
+ .card{padding:26px 18px 30px;border-radius:18px 18px 6px 6px}
+ .sec h2{font-size:25px}
+ .chip span{padding:0 15px;font-size:14px}
+ .btn{width:100%}.acts{flex-direction:column}
+ .tin{padding:26px 18px}.perf{margin-inline:-18px}
+ .tlist li{flex-direction:column;gap:2px}.tlist li span:last-child{text-align:left;white-space:normal}
+ #done{padding-top:56px}
+ .rings{width:620px;height:620px;top:-250px}
+}
+</style>
+</head>
+<body>
+<form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden>
+ <input type="hidden" name="form-name" value="registration">
+ <input name="bot-field"><input name="subject"><input name="ref"><input name="name"><input name="title"><input name="dob"><input name="gender"><input name="city">
+ <input name="church"><input name="position"><input name="phone"><input name="whatsapp"><input name="email"><input name="sessions">
+</form>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<header class="hero">
+ <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#d4b46a" stroke-opacity=".28"><circle cx="100" cy="100" r="96" stroke-width=".25"/><circle cx="100" cy="100" r="82" stroke-width=".2" stroke-dasharray="1 2.4"/><circle cx="100" cy="100" r="68" stroke-width=".25"/></g><g fill="#f0d89a" fill-opacity=".5"><circle cx="100" cy="4" r="1"/><circle cx="196" cy="100" r=".8"/><circle cx="100" cy="196" r="1"/><circle cx="4" cy="100" r=".8"/></g></svg>
+ <div class="halo"></div>
+ <div class="dust" id="dust" aria-hidden="true"></div>
+ <div class="seal"><img src="seal.png" alt="Christ Generation Ministries seal"></div>
+ <p class="org">Christ Generation Ministries presents</p>
+ <h1>Panegyris<br>The Kingdom Experience</h1>
+ <p class="sub">Receiving the Kingdom &middot; Hebrews 12:28</p>
+ <div class="meta"><span><b>10 – 13 December 2026</b></span><span>Former Roxi Cinema, Fon’s Street, Bamenda</span></div>
+ <div class="rule">&#10022;</div>
+ <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#d4b46a" stop-opacity="0"/><stop offset=".5" stop-color="#f3dc9c"/><stop offset="1" stop-color="#d4b46a" stop-opacity="0"/></linearGradient></defs>
+  <path class="fill" d="M0 120V70C360 4 1080 4 1440 70v50z"/>
+  <path class="edge" d="M0 70C360 4 1080 4 1440 70"/>
+ </svg>
+</header>
+
+<main>
+ <section class="card" id="formCard">
+  <p class="intro">Delegate registration. Kindly complete the form below to confirm your place at the gathering. Fields marked <span class="req">*</span> are required.</p>
+  <form id="reg" novalidate>
+   <fieldset>
+    <legend><div class="sec"><span>I</span><h2>Personal information</h2></div></legend>
+    <div class="grid">
+     <div class="full" data-f="name"><label class="f" for="name">Full name (Last, First) <span class="req">*</span></label><input id="name" type="text" autocomplete="name" placeholder="e.g. Ndong, Grace"><div class="err">Please enter your full name.</div></div>
+     <div class="full" data-f="title"><label class="f">Title / designation <span class="req">*</span></label>
+      <div class="chips" id="titles"></div>
+      <input id="titleOther" type="text" placeholder="Please specify your title" style="display:none;margin-top:10px">
+      <div class="err">Please choose your title.</div></div>
+     <div data-f="dob"><label class="f" for="dob">Date of birth <span class="req">*</span></label><input id="dob" type="date" max="2015-12-31"><div class="hint">DD / MM / YYYY</div><div class="err">Please enter your date of birth.</div></div>
+     <div><label class="f" for="gender">Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+     <div class="full"><label class="f" for="city">Current city</label><input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Bamenda"></div>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend><div class="sec"><span>II</span><h2>Ministry affiliation</h2></div></legend>
+    <div class="grid">
+     <div class="full" data-f="church"><label class="f" for="church">Church / ministry name <span class="req">*</span></label><input id="church" type="text" autocomplete="organization"><div class="err">Please enter your church or ministry.</div></div>
+     <div class="full"><label class="f" for="position">Position held in church / ministry</label><input id="position" type="text" placeholder="e.g. Senior Pastor, Worship Leader"></div>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend><div class="sec"><span>III</span><h2>Contact information</h2></div></legend>
+    <div class="grid">
+     <div class="full" data-f="phone"><label class="f" for="phone">Primary phone number <span class="req">*</span></label>
+      <div class="phone"><input id="cc" type="tel" value="+237" aria-label="Country code"><input id="phone" type="tel" autocomplete="tel-national" placeholder="6XX XXX XXX"></div>
+      <div class="err">Please enter a valid phone number.</div></div>
+     <div class="full"><label class="f" for="wa">WhatsApp number</label>
+      <div class="phone"><input id="wcc" type="tel" value="+237" aria-label="WhatsApp country code"><input id="wa" type="tel" placeholder="6XX XXX XXX"></div>
+      <label class="check"><input type="checkbox" id="same"> Same as primary phone</label></div>
+     <div class="full" data-f="email"><label class="f" for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><div class="err">Please check this email address.</div></div>
+    </div>
+   </fieldset>
+
+   <fieldset data-f="sessions">
+    <legend><div class="sec"><span>IV</span><h2>Attendance</h2></div></legend>
+    <p class="hint" style="margin:-8px 0 16px">Please tick the sessions you will attend.</p>
+    <div class="sessions" id="sessions"></div>
+    <div class="err">Please select at least one session.</div>
+   </fieldset>
+
+   <div class="submit"><button class="btn" type="submit">Complete registration</button>
+   <p class="fine">Your details are used only to organise this gathering.</p></div>
+  </form>
+ </section>
+
+ <section id="done" aria-live="polite">
+  <div class="ticket"><div class="tin">
+   <div class="ref" id="tRef"></div>
+   <h2>Admission confirmed</h2>
+   <p class="who" id="tWho"></p>
+   <div class="perf"></div>
+   <ul class="tlist" id="tList"></ul>
+  </div></div>
+  <div class="send">
+   <h3 id="sTitle">Sending your registration…</h3>
+   <p id="sText">Please keep this page open for a moment.</p>
+   <div class="acts" id="fallback" style="display:none">
+    <a class="btn" id="mail" target="_blank" rel="noopener">Send by email</a>
+    <a class="btn ghost" id="wapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button class="btn ghost" id="copy" type="button">Copy details</button>
+   </div>
+   <p class="fine" id="copyMsg"></p>
+   <p style="margin-top:22px"><button class="btn ghost" id="again" type="button">Register another delegate</button></p>
+  </div>
+ </section>
+</main>
+
+
+<footer>
+ <b>Enquiries</b> &middot; 673 549 839 &middot; 653 875 389 &middot; kingdomnowexperience@gmail.com<br>
+ Former Roxi Cinema, Fon’s Street, opposite White House Restaurant, behind Njieforbi Bakery, Commercial Avenue, Bamenda
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TITLES=['Bishop','Apostle','Prophet','Pastor','Elder','Deacon','Minister','Other'];
+const SESS=[
+ {id:'assembly',t:'The General Assembly',d:'Open to all delegates',w:'Thu 10 – Sat 12 Dec',h:'3:00 PM daily'},
+ {id:'ministers',t:'Ministers Session',d:'Able Ministers of the New Testament',w:'Fri 11 – Sat 12 Dec',h:'9:00 AM'},
+ {id:'royal',t:'Royal Sunday',d:'Gathering of the Sons of God: Prophets, Kings and Priests',w:'Sun 13 Dec',h:'1:30 PM · Red carpet 1:00 PM'}];
+$('titles').innerHTML=TITLES.map(t=>`<label class="chip"><input type="radio" name="title" value="${t}"><span>${t}</span></label>`).join('');
+$('sessions').innerHTML=SESS.map(s=>`<label class="sess"><input type="checkbox" name="sess" value="${s.id}"><div><h3>${s.t}</h3><p>${s.d}</p></div><div class="when">${s.w}<small>${s.h}</small></div></label>`).join('');
+
+document.querySelectorAll('input[name=title]').forEach(r=>r.addEventListener('change',()=>{
+ const o=r.value==='Other'&&r.checked;$('titleOther').style.display=o?'block':'none';if(o)$('titleOther').focus();}));
+const syncWa=()=>{if($('same').checked){$('wa').value=$('phone').value;$('wcc').value=$('cc').value;}$('wa').disabled=$('wcc').disabled=$('same').checked;};
+/* gold dust, reveal on scroll, completion bar */
+$('dust').innerHTML=Array.from({length:22},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--d:${(10+Math.random()*12).toFixed(1)}s;--w:${(-Math.random()*20).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('fieldset,.submit').forEach(el=>{if(io){el.classList.add('reveal');io.observe(el);}});
+const prog=()=>{const req=[$('name').value.trim(),document.querySelector('input[name=title]:checked'),$('dob').value,$('church').value.trim(),$('phone').value.trim(),document.querySelector('input[name=sess]:checked')];
+ $('prog').style.width=(req.filter(Boolean).length/req.length*100)+'%';};
+$('reg').addEventListener('input',prog);$('reg').addEventListener('change',prog);
+$('same').addEventListener('change',syncWa);$('phone').addEventListener('input',syncWa);$('cc').addEventListener('input',syncWa);
+
+const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-');return`${d}/${m}/${y}`;};
+let last=null,db=null,uid=null;
+
+function collect(){
+ const tr=document.querySelector('input[name=title]:checked');
+ let title=tr?tr.value:'';if(title==='Other')title=$('titleOther').value.trim();
+ const sess=[...document.querySelectorAll('input[name=sess]:checked')].map(i=>SESS.find(s=>s.id===i.value).t);
+ const ph=$('phone').value.trim(),wa=$('same').checked?ph:$('wa').value.trim();
+ return{name:$('name').value.trim(),title,dob:fmtDate($('dob').value),gender:$('gender').value,city:$('city').value.trim(),
+  church:$('church').value.trim(),position:$('position').value.trim(),
+  phone:ph?`${$('cc').value.trim()} ${ph}`:'',whatsapp:wa?`${($('same').checked?$('cc'):$('wcc')).value.trim()} ${wa}`:'',
+  email:$('email').value.trim(),sessions:sess};
+}
+function validate(r){
+ const bad={name:!r.name,title:!r.title,dob:!r.dob,church:!r.church,phone:r.phone.replace(/\D/g,'').length<8,
+  email:!!r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email),sessions:!r.sessions.length};
+ for(const k in bad)document.querySelector(`[data-f=${k}]`).classList.toggle('bad',bad[k]);
+ const first=Object.keys(bad).find(k=>bad[k]);
+ if(first)document.querySelector(`[data-f=${first}]`).scrollIntoView({behavior:'smooth',block:'center'});
+ return!first;
+}
+function summary(r){
+ return['PANEGYRIS – THE KINGDOM EXPERIENCE','Delegate registration '+r.ref,'',
+  'Full name: '+r.name,'Title: '+r.title,'Date of birth: '+r.dob,'Gender: '+(r.gender||'—'),'Current city: '+(r.city||'—'),'',
+  'Church / ministry: '+r.church,'Position: '+(r.position||'—'),'',
+  'Phone: '+r.phone,'WhatsApp: '+(r.whatsapp||'—'),'Email: '+(r.email||'—'),'',
+  'Sessions attending:',...r.sessions.map(s=>'  • '+s)].join('\n');
+}
+$('reg').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const r=collect();if(!validate(r))return;
+ r.ref='PKE-'+Math.random().toString(36).slice(2,7).toUpperCase();r.at=new Date().toISOString();
+ last=r;
+ $('tRef').textContent='Delegate No. '+r.ref;
+ $('tWho').textContent=`${r.title} ${r.name}`;
+ $('tList').innerHTML=[['Ministry',r.church],['Phone',r.phone],...r.sessions.map(s=>['Session',s])].map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+ const body=summary(r);
+ $('mail').href='mailto:kingdomnowexperience@gmail.com?subject='+encodeURIComponent('Panegyris registration – '+r.name+' ('+r.ref+')')+'&body='+encodeURIComponent(body);
+ $('wapp').href='https://wa.me/237673549839?text='+encodeURIComponent(body);
+ const btn=document.querySelector('.btn[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ let ok=false;
+ try{
+  const p=new URLSearchParams({'form-name':'registration','bot-field':'',subject:`Panegyris registration – ${r.title} ${r.name} (${r.ref})`,
+   ref:r.ref,name:r.name,title:r.title,dob:r.dob,gender:r.gender,city:r.city,church:r.church,position:r.position,
+   phone:r.phone,whatsapp:r.whatsapp,email:r.email,sessions:r.sessions.join('; ')});
+  const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});
+  ok=res.ok;
+ }catch(_){}
+ btn.disabled=false;btn.textContent='Complete registration';
+ $('sTitle').textContent=ok?'Your registration has been received':'We could not send it automatically';
+ $('sText').textContent=ok?'Thank you. The organising team now has your details. Please keep your delegate number for the red-carpet reception.':'Please send your registration using one of the buttons below so your seat is reserved.';
+ $('fallback').style.display=ok?'none':'flex';
+ $('formCard').style.display='none';$('done').style.display='block';$('copyMsg').textContent='';
+ window.scrollTo({top:$('done').offsetTop-20,behavior:'smooth'});
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary(last));$('copyMsg').textContent='Details copied. Paste them into an email or message.';}catch(_){$('copyMsg').textContent='Copy was blocked by your browser; please use the email button.';}});
+$('again').addEventListener('click',()=>{$('reg').reset();$('titleOther').style.display='none';syncWa();$('done').style.display='none';$('formCard').style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
+
+}
+/* removed-claude-register
+const COLS=[['ref','Ref'],['name','Name'],['title','Title'],['dob','Birth'],['gender','Gender'],['city','City'],['church','Church'],['position','Position'],['phone','Phone'],['whatsapp','WhatsApp'],['email','Email'],['sessions','Sessions']];
+let rows=[];
+function showAdmin(){
+ const on=location.hash==='#register';$('admin').style.display=on?'block':'none';
+ document.querySelector('main').style.display=on?'none':'block';
+ if(on&&!db)$('aInfo').textContent='The register is available only when this page is opened inside Claude by its owner.';
+}
+function renderAdmin(){
+ $('aInfo').textContent=rows.length+' registration'+(rows.length===1?'':'s')+' recorded';
+ $('aTable').innerHTML='<tr>'+COLS.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+COLS.map(([k])=>`<td>${esc(Array.isArray(r[k])?r[k].join('; '):r[k])}</td>`).join('')+'</tr>').join('');
+}
+$('csv').addEventListener('click',async()=>{const q=v=>'"'+String(Array.isArray(v)?v.join('; '):v??'').replace(/"/g,'""')+'"';
+ const t=[COLS.map(c=>q(c[1])).join(','),...rows.map(r=>COLS.map(([k])=>q(r[k])).join(','))].join('\n');
+ try{await navigator.clipboard.writeText(t);$('aInfo').textContent='Copied '+rows.length+' rows. Paste into Excel or Google Sheets.';}catch(_){}});
+addEventListener('hashchange',showAdmin);showAdmin();
+(async()=>{try{
+ if(!window.claude||!claude.use)return;
+ db=await claude.use('db');const user=await claude.use('user');
+ if(!db||!user)return;uid=await user.id();
+ const t=setTimeout(()=>{if(!rows.length)$('aInfo').textContent='No registrations yet, or the register is not readable from this account.';},10000);
+ db.collection('registrations').orderBy('at','desc').onSnapshot(s=>{clearTimeout(t);rows=s.docs.map(d=>d.data());renderAdmin();},()=>{clearTimeout(t);});
+}catch(_){}})();
+*/
+</script>
+</body>
+</html>
