@@ -169,7 +169,7 @@ input[type=text],input[type=email],input[type=tel],input[type=date],select{borde
 <body>
 <form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden>
  <input type="hidden" name="form-name" value="registration">
- <input name="bot-field"><input name="subject"><input name="ref"><input name="name"><input name="title"><input name="dob"><input name="gender"><input name="city">
+ <input name="bot-field"><input name="subject"><input name="ref"><input name="name"><input name="title"><input name="gender"><input name="city">
  <input name="church"><input name="position"><input name="phone"><input name="whatsapp"><input name="email"><input name="sessions">
 </form>
 <div class="bar" aria-hidden="true"><i id="prog"></i></div>
@@ -202,9 +202,8 @@ input[type=text],input[type=email],input[type=tel],input[type=date],select{borde
       <div class="chips" id="titles"></div>
       <input id="titleOther" type="text" placeholder="Please specify your title" style="display:none;margin-top:10px">
       <div class="err">Please choose your title.</div></div>
-     <div data-f="dob"><label class="f" for="dob">Date of birth <span class="req">*</span></label><input id="dob" type="date" max="2015-12-31"><div class="hint">DD / MM / YYYY</div><div class="err">Please enter your date of birth.</div></div>
-     <div><label class="f" for="gender">Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
-     <div class="full"><label class="f" for="city">Current city</label><input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Bamenda"></div>
+    <div><label class="f" for="gender">Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+     <div><label class="f" for="city">Current city</label><input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Bamenda"></div>
     </div>
    </fieldset>
 
@@ -288,7 +287,7 @@ const syncWa=()=>{if($('same').checked){$('wa').value=$('phone').value;$('wcc').
 $('dust').innerHTML=Array.from({length:22},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--d:${(10+Math.random()*12).toFixed(1)}s;--w:${(-Math.random()*20).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
 document.querySelectorAll('fieldset,.submit').forEach(el=>{if(io){el.classList.add('reveal');io.observe(el);}});
-const prog=()=>{const req=[$('name').value.trim(),document.querySelector('input[name=title]:checked'),$('dob').value,$('church').value.trim(),$('phone').value.trim(),document.querySelector('input[name=sess]:checked')];
+const prog=()=>{const req=[$('name').value.trim(),document.querySelector('input[name=title]:checked'),$('church').value.trim(),$('phone').value.trim(),document.querySelector('input[name=sess]:checked')];
  $('prog').style.width=(req.filter(Boolean).length/req.length*100)+'%';};
 $('reg').addEventListener('input',prog);$('reg').addEventListener('change',prog);
 $('same').addEventListener('change',syncWa);$('phone').addEventListener('input',syncWa);$('cc').addEventListener('input',syncWa);
@@ -301,13 +300,13 @@ function collect(){
  let title=tr?tr.value:'';if(title==='Other')title=$('titleOther').value.trim();
  const sess=[...document.querySelectorAll('input[name=sess]:checked')].map(i=>SESS.find(s=>s.id===i.value).t);
  const ph=$('phone').value.trim(),wa=$('same').checked?ph:$('wa').value.trim();
- return{name:$('name').value.trim(),title,dob:fmtDate($('dob').value),gender:$('gender').value,city:$('city').value.trim(),
+ return{name:$('name').value.trim(),title,gender:$('gender').value,city:$('city').value.trim(),
   church:$('church').value.trim(),position:$('position').value.trim(),
   phone:ph?`${$('cc').value.trim()} ${ph}`:'',whatsapp:wa?`${($('same').checked?$('cc'):$('wcc')).value.trim()} ${wa}`:'',
   email:$('email').value.trim(),sessions:sess};
 }
 function validate(r){
- const bad={name:!r.name,title:!r.title,dob:!r.dob,church:!r.church,phone:r.phone.replace(/\D/g,'').length<8,
+ const bad={name:!r.name,title:!r.title,church:!r.church,phone:r.phone.replace(/\D/g,'').length<8,
   email:!!r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email),sessions:!r.sessions.length};
  for(const k in bad)document.querySelector(`[data-f=${k}]`).classList.toggle('bad',bad[k]);
  const first=Object.keys(bad).find(k=>bad[k]);
@@ -316,7 +315,7 @@ function validate(r){
 }
 function summary(r){
  return['PANEGYRIS – THE KINGDOM EXPERIENCE','Delegate registration '+r.ref,'',
-  'Full name: '+r.name,'Title: '+r.title,'Date of birth: '+r.dob,'Gender: '+(r.gender||'—'),'Current city: '+(r.city||'—'),'',
+  'Full name: '+r.name,'Title: '+r.title,'Gender: '+(r.gender||'—'),'Current city: '+(r.city||'—'),'',
   'Church / ministry: '+r.church,'Position: '+(r.position||'—'),'',
   'Phone: '+r.phone,'WhatsApp: '+(r.whatsapp||'—'),'Email: '+(r.email||'—'),'',
   'Sessions attending:',...r.sessions.map(s=>'  • '+s)].join('\n');
@@ -336,7 +335,7 @@ $('reg').addEventListener('submit',async e=>{
  let ok=false;
  try{
   const p=new URLSearchParams({'form-name':'registration','bot-field':'',subject:`Panegyris registration – ${r.title} ${r.name} (${r.ref})`,
-   ref:r.ref,name:r.name,title:r.title,dob:r.dob,gender:r.gender,city:r.city,church:r.church,position:r.position,
+   ref:r.ref,name:r.name,title:r.title,gender:r.gender,city:r.city,church:r.church,position:r.position,
    phone:r.phone,whatsapp:r.whatsapp,email:r.email,sessions:r.sessions.join('; ')});
   const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});
   ok=res.ok;
@@ -353,7 +352,7 @@ $('again').addEventListener('click',()=>{$('reg').reset();$('titleOther').style.
 
 }
 /* removed-claude-register
-const COLS=[['ref','Ref'],['name','Name'],['title','Title'],['dob','Birth'],['gender','Gender'],['city','City'],['church','Church'],['position','Position'],['phone','Phone'],['whatsapp','WhatsApp'],['email','Email'],['sessions','Sessions']];
+const COLS=[['ref','Ref'],['name','Name'],['title','Title'],['gender','Gender'],['city','City'],['church','Church'],['position','Position'],['phone','Phone'],['whatsapp','WhatsApp'],['email','Email'],['sessions','Sessions']];
 let rows=[];
 function showAdmin(){
  const on=location.hash==='#register';$('admin').style.display=on?'block':'none';
