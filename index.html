@@ -326,25 +326,26 @@ $('reg').addEventListener('submit',async e=>{
  const body=summary(r);
  $('mail').href='mailto:kingdomnowexperience@gmail.com?subject='+encodeURIComponent('Panegyris registration – '+r.name+' ('+r.ref+')')+'&body='+encodeURIComponent(body);
  $('wapp').href='https://wa.me/237673549839?text='+encodeURIComponent(body);
- const btn=document.querySelector('.btn[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+ $('sTitle').textContent='Sending your registration…';
+ $('sText').textContent='This can take up to a minute. Please keep this page open until it confirms.';
+ $('fallback').style.display='none';
+ $('formCard').style.display='none';$('done').style.display='block';$('copyMsg').textContent='';
+ window.scrollTo({top:$('done').offsetTop-20,behavior:'smooth'});
  let ok=false;
  try{
   const p={_subject:`Panegyris registration – ${r.title} ${r.name} (${r.ref})`,_template:'table',_captcha:'false',
    'Delegate no.':r.ref,'Full name':r.name,'Title':r.title,'Gender':r.gender||'—','City':r.city||'—','Church / ministry':r.church,'Position':r.position||'—',
    'Phone':r.phone,'WhatsApp':r.whatsapp||'—','Email':r.email||'—','Sessions':r.sessions.join('; ')};
   if(r.email)p._replyto=r.email;
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),100000);
   const res=await fetch('https://formsubmit.co/ajax/kingdomnowexperience@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),signal:ctl.signal});
   clearTimeout(tm);
   const j=await res.json().catch(()=>({}));
   ok=res.ok&&String(j.success)==='true';
  }catch(_){}
- btn.disabled=false;btn.textContent='Complete registration';
  $('sTitle').textContent=ok?'Your registration has been received':'We could not send it automatically';
  $('sText').textContent=ok?'Thank you. The organising team now has your details. Please keep your delegate number for the red-carpet reception.':'Please send your registration using one of the buttons below so your seat is reserved.';
  $('fallback').style.display=ok?'none':'flex';
- $('formCard').style.display='none';$('done').style.display='block';$('copyMsg').textContent='';
- window.scrollTo({top:$('done').offsetTop-20,behavior:'smooth'});
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary(last));$('copyMsg').textContent='Details copied. Paste them into an email or message.';}catch(_){$('copyMsg').textContent='Copy was blocked by your browser; please use the email button.';}});
 $('again').addEventListener('click',()=>{$('reg').reset();$('titleOther').style.display='none';syncWa();$('done').style.display='none';$('formCard').style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
