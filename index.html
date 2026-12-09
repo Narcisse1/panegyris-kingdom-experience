@@ -167,11 +167,6 @@ input[type=text],input[type=email],input[type=tel],input[type=date],select{borde
 </style>
 </head>
 <body>
-<form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden>
- <input type="hidden" name="form-name" value="registration">
- <input name="bot-field"><input name="subject"><input name="ref"><input name="name"><input name="title"><input name="gender"><input name="city">
- <input name="church"><input name="position"><input name="phone"><input name="whatsapp"><input name="email"><input name="sessions">
-</form>
 <div class="bar" aria-hidden="true"><i id="prog"></i></div>
 <header class="hero">
  <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#d4b46a" stroke-opacity=".28"><circle cx="100" cy="100" r="96" stroke-width=".25"/><circle cx="100" cy="100" r="82" stroke-width=".2" stroke-dasharray="1 2.4"/><circle cx="100" cy="100" r="68" stroke-width=".25"/></g><g fill="#f0d89a" fill-opacity=".5"><circle cx="100" cy="4" r="1"/><circle cx="196" cy="100" r=".8"/><circle cx="100" cy="196" r="1"/><circle cx="4" cy="100" r=".8"/></g></svg>
@@ -334,11 +329,13 @@ $('reg').addEventListener('submit',async e=>{
  const btn=document.querySelector('.btn[type=submit]');btn.disabled=true;btn.textContent='Sending…';
  let ok=false;
  try{
-  const p=new URLSearchParams({'form-name':'registration','bot-field':'',subject:`Panegyris registration – ${r.title} ${r.name} (${r.ref})`,
-   ref:r.ref,name:r.name,title:r.title,gender:r.gender,city:r.city,church:r.church,position:r.position,
-   phone:r.phone,whatsapp:r.whatsapp,email:r.email,sessions:r.sessions.join('; ')});
-  const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});
-  ok=res.ok;
+  const p={_subject:`Panegyris registration – ${r.title} ${r.name} (${r.ref})`,_template:'table',_captcha:'false',
+   'Delegate no.':r.ref,'Full name':r.name,'Title':r.title,'Gender':r.gender||'—','City':r.city||'—','Church / ministry':r.church,'Position':r.position||'—',
+   'Phone':r.phone,'WhatsApp':r.whatsapp||'—','Email':r.email||'—','Sessions':r.sessions.join('; ')};
+  if(r.email)p._replyto=r.email;
+  const res=await fetch('https://formsubmit.co/ajax/kingdomnowexperience@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)});
+  const j=await res.json().catch(()=>({}));
+  ok=res.ok&&String(j.success)==='true';
  }catch(_){}
  btn.disabled=false;btn.textContent='Complete registration';
  $('sTitle').textContent=ok?'Your registration has been received':'We could not send it automatically';

@@ -5,17 +5,17 @@ Delegate registration site for *Panegyris: The Kingdom Experience* (Christ Gener
 - `index.html` — the whole site: registration form, confirmation ticket, styles and script.
 - `seal.png` — Christ Generation Ministries seal.
 
-Live: https://panegyris-kingdom-experience.netlify.app
+Live: https://narcisse1.github.io/panegyris-kingdom-experience/
 
 ## How registrations are collected
 
-The form submits to **Netlify Forms** (form name `registration`). Each submission appears under
-*Netlify → panegyris-kingdom-experience → Forms*, where it can be exported as CSV.
-Email notifications to kingdomnowexperience@gmail.com are set under
-*Forms → Form notifications → Add notification → Email notification*.
+Each registration is sent by [FormSubmit](https://formsubmit.co) as an email to
+kingdomnowexperience@gmail.com. FormSubmit sends a one-time activation email to that
+address on the first submission; registrations are delivered only after it is confirmed.
 
-If the automatic submission fails, the page offers the visitor email and WhatsApp buttons instead.
+If sending fails, the page offers the visitor email and WhatsApp buttons instead.
 
 ## Deploying
 
-Static site, no build step. Deploy the folder as-is to Netlify (form detection must be enabled).
+Static site, no build step, served by GitHub Pages from the `main` branch root.
+Pushing to `main` updates the live site within a minute or two.
